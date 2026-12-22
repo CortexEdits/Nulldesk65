@@ -1,0 +1,26 @@
+name: Build KeyFlow for Windows
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+    paths:
+      - "KeyFlow/**"
+      - ".github/workflows/build-windows.yml"
+      - "build-windows.ps1"
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Publish self-contained EXE
+        shell: pwsh
+        run: ./build-windows.ps1
+      - name: Upload executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: KeyFlow-Windows-x64
+          path: release/KeyFlow.exe
+          if-no-files-found: error
