@@ -49,7 +49,7 @@
     </Border>
    </Grid>
    <ScrollViewer Grid.Row="1" Margin="0,28,0,0" VerticalScrollBarVisibility="Auto">
-    <StackPanel x:Name="Content">
+    <StackPanel x:Name="MainContent">
      <Border Background="#191B20" CornerRadius="18" Padding="24" BorderBrush="#292C34" BorderThickness="1">
       <Grid>
        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
